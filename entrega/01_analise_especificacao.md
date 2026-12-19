@@ -1,13 +1,13 @@
 # Análise da Especificação — RotaCerta API (v1.3)
 
-Documento utilizado para o registro de ambiguidades, lacunas e inconsistências encontradas durante a leutiura do documento `docs/ESPECIFICACAO.md` realizada antes da execução dos testes. O arquivo contém as perguntas que serão realizadas ao time de desenvolvimento, como parte dos requerimentos para continuidade do desafio e dos testes impactados.
+Documento utilizado para o registro de ambiguidades, lacunas e inconsistências encontradas durante a leitura do documento `docs/ESPECIFICACAO.md` realizada antes da execução dos testes. O arquivo contém as perguntas que serão realizadas ao time de desenvolvimento, como parte dos requerimentos para continuidade do desafio e dos testes impactados.
 
 ---
 
 ## 1. RN01 — Placa com hífen no formato Mercosul ou múltiplos hífens
 * **Tipo:** Ambiguidade / Lacuna
 * **Referência:** Seção 4 (RN01)
-* **Descrição:** No documento, é especificado que *"o formato antigo pode ser informado com hífen (`ABC-1234`)"*, porém, o mesmo documento determina que o hifém é removido antes da validação do formato, sem nenhum esclarecimento se hifens devem ser aceitos nos formatos informados. 
+* **Descrição:** No documento, é especificado que *"o formato antigo pode ser informado com hífen (`ABC-1234`)"*, porém, o mesmo documento determina que o hífem é removido antes da validação do formato, sem nenhum esclarecimento se hífens devem ser aceitos nos formatos informados. 
 * **Pergunta ao time:** A utilização do hífen deve ser aceita na posição padrão do formato antigo (`AAA-9999`), ou em qualquer posição em que o hífem esteja, ele deve ser removido antes de validar?
 * **Premissa adotada:** Seguir a regra de sanitização descrita na documentação à risca: remover espaços nas pontas, converter letras para maiúsculas e remover hífens antes de validar o padrão `AAA9999` ou `AAA9A99`.
 * **Testes dependentes:** Testes de normalização e validação de placa (RN01) em `RF02` e de filtro por `placa` em `RF04`.
@@ -18,7 +18,7 @@ Documento utilizado para o registro de ambiguidades, lacunas e inconsistências 
 * **Tipo:** Lacuna
 * **Referência:** Seção 4 (RN02)
 * **Descrição:** Pela regra, estabelece-se que o CPF é *"aceito com ou sem pontuação"*, mas não define se outros caracteres fora do escopo do CPF (`123.456.789-00`), como letras, espaços e outros símbolos, devem ser removidos ou rejeitados pela aplicação.
-* **Pergunta ao time:** É permitido digitar apenas números (`99999999999`) e o CPF padrão (`999.999.999-99`) são permitidos, ou qualquer caractere não numérico deve ser ignorado?
+* **Pergunta ao time:** É permitido digitar apenas dígitos (`99999999999`) e o CPF padrão (`999.999.999-99`) são permitidos, ou qualquer caractere não numérico deve ser ignorado?
 * **Premissa adotada:** Aceitar apenas dígitos e a pontuação padrão (`.` e `-`), rejeitando letras ou símbolos estranhos com status `422`.
 * **Testes dependentes:** Testes de partição de equivalência de CPF inválido/formatado (RN02) em `RF02`.
 
@@ -27,7 +27,7 @@ Documento utilizado para o registro de ambiguidades, lacunas e inconsistências 
 ## 3. RN03 / RF02 — Espaços nas pontas e acentuação em `origem` e `destino`
 * **Tipo:** Ambiguidade
 * **Referência:** Seção 3 (RF02) e Seção 4 (RN03)
-* **Descrição:** Para `motorista_nome`, a especificação explicita *"desconsiderando espaços nas pontas"*. Porém, em  `origem` e `destino`, exige apenas *"não vazia e diferente da origem, sem distinguir maiúsculas de minúsculas"*, sem demonstrar claresa se os espaços nas pontas são removidos ou se acentos são ignorados na comparação (ex.: `"São Paulo"` vs `"Sao Paulo"`).
+* **Descrição:** Para `motorista_nome`, a especificação explicita *"desconsiderando espaços nas pontas"*. Porém, em  `origem` e `destino`, exige apenas *"não vazia e diferente da origem, sem distinguir maiúsculas de minúsculas"*, sem demonstrar clareza se os espaços nas pontas são removidos ou se acentos são ignorados na comparação (ex.: `"São Paulo"` vs `"Sao Paulo"`).
 * **Pergunta ao time:** `origem` e `destino` devem ter espaços nas pontas removidos antes da validação de vazio e igualdade? A comparação deve ignorar acentuação?
 * **Premissa adotada:** Ao aplicar a remoção de espaços nas pontas (`.strip()`) antes de validar se estão vazios e se são iguais (*case-insensitive*), mantendo a diferenciação de acentos.
 * **Testes dependentes:** Testes de validação de `origem` e `destino` (RN03) em `RF02`.
@@ -59,7 +59,7 @@ Documento utilizado para o registro de ambiguidades, lacunas e inconsistências 
 * **Referência:** Seção 3 (RF01 e RF02)
 * **Descrição:** Em `RF01` (`POST /api/v1/cotacoes`), `peso_carga_kg` é obrigatório na requisição, mas não consta na lista de campos da resposta `200`. Em `RF02` (`POST /api/v1/viagens`), a resposta retorna *"todos os campos recebidos"*.
 * **Pergunta ao time:** A omissão de `peso_carga_kg` na resposta de `POST /api/v1/cotacoes` é intencional?
-* **Premissa adotada:** Realizar a validação em escrito dos campos listados na especificação de cada endpoint (não exigir `peso_carga_kg` na resposta de `RF01`).
+* **Premissa adotada:** Realizar a validação escrita dos campos listados na especificação de cada endpoint (não exigir `peso_carga_kg` na resposta de `RF01`).
 * **Testes dependentes:** Testes de contrato/esquema de resposta de `RF01`.
 
 ---

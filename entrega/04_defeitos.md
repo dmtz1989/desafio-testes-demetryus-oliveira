@@ -169,11 +169,11 @@ Todos os defeitos abaixo foram reproduzidos contra a versão 1.3 da API usando a
 * **Resultado obtido:** `422` tratando a data como passada.
 * **Teste automatizado:** `tests/test_rotacerta.py::test_data_partida_usa_fuso_america_recife`
 
-### EVIDENCIAS
+### Evidências
 
 ![Evidência DEF-04](evidencias/def04_adicional_carga.png)
 ![Evidência DEF-07](evidencias/def07_pedagio_bitrem.png)
-![Evidência DEF-09](evidencias/def09_alterar_viagem.png)
-![Evidência DEF-09](evidencias/def09_cancelar_viagem.png)
+![Evidência DEF-09-01](evidencias/def09_alterar_viagem.png)
+![Evidência DEF-09-02](evidencias/def09_cancelar_viagem.png)
 ![Evidência DEF-11](evidencias/def11_carga_perigosa.png)
 ![Evidência DEF-15](evidencias/def15_status_invalido.png)
